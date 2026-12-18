@@ -154,8 +154,8 @@ function App() {
 
         </section>
       </main>
-      <footer className="footer section-wrap"><span>© {new Date().getFullYear()} {profile.full_name || 'Your Name'}. All rights reserved.</span><button onClick={() => setAdminOpen(true)}><LockKeyhole size={13}/> Admin access</button><a href="#home">Back to top ↑</a></footer>
-      {loading && <div className="loading-indicator">Loading portfolio…</div>}
+      <footer className="footer section-wrap"><span>© {new Date().getFullYear()} {profile.full_name || 'Your Name'}. All rights reserved.</span><button onClick={() => setAdminOpen(true)}><LockKeyhole size={13}/></button><a href="#home">Back to top ↑</a></footer>
+      {loading && <div className="loading-indicator">Loading portofolio…</div>}
     </div>
   )
 }
@@ -197,7 +197,7 @@ function AdminPanel({ profile, setProfile, items, setItems, session, setSession,
   }
   async function saveProfile(e) {
     e.preventDefault(); setBusy(true); setMessage('')
-    const { error } = await supabase.from('portfolio_profile').update({ ...profileForm, updated_at: new Date().toISOString() }).eq('id', 1)
+    const { error } = await supabase.from('portofolio_profile').update({ ...profileForm, updated_at: new Date().toISOString() }).eq('id', 1)
     setBusy(false)
     if (error) setMessage(error.message)
     else { setProfile(profileForm); setMessage('Profile berhasil disimpan.') }
@@ -231,7 +231,7 @@ async function uploadProfilePhoto(e) {
     const filePath = `profile/${Date.now()}.${extension}`
 
     const { error: uploadError } = await supabase.storage
-      .from('portfolio-images')
+      .from('portofolio-images')
       .upload(filePath, file, {
         cacheControl: '3600',
         upsert: false,
@@ -241,7 +241,7 @@ async function uploadProfilePhoto(e) {
     if (uploadError) throw uploadError
 
     const { data } = supabase.storage
-      .from('portfolio-images')
+      .from('portofolio-images')
       .getPublicUrl(filePath)
 
     setProfileForm(prev => ({
@@ -281,7 +281,7 @@ async function uploadProfilePhoto(e) {
       const extension = file.name.split('.').pop().toLowerCase()
       const filePath = `projects/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${extension}`
       const { error: uploadError } = await supabase.storage
-        .from('portfolio-images')
+        .from('portofolio-images')
         .upload(filePath, file, {
           cacheControl: '3600',
           upsert: false,
@@ -290,7 +290,7 @@ async function uploadProfilePhoto(e) {
       if (uploadError) throw uploadError
 
       const { data } = supabase.storage
-        .from('portfolio-images')
+        .from('portofolio-images')
         .getPublicUrl(filePath)
 
       setForm(prev => ({ ...prev, image_url: data.publicUrl }))
